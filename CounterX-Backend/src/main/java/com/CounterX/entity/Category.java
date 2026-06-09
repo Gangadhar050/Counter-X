@@ -1,4 +1,15 @@
 package com.CounterX.entity;
 
-public class Category {
+public enum Category {
+
+    BREAKFAST,
+
+    MEALS,
+
+    SNACKS,
+
+    DRINKS,
+
+    DESSERT
+
 }
