@@ -2,6 +2,9 @@ package com.CounterX.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,13 +12,33 @@ import org.springframework.context.annotation.Configuration;
 public class SwaggerConfig {
 
     @Bean
-    public OpenAPI counterXOpenAPI() {
+    public OpenAPI customOpenAPI() {
+
+        final String securitySchemeName = "bearerAuth";
 
         return new OpenAPI()
-                .info(new Info()
-                        .title("CounterX API")
-                        .description("CounterX Self Ordering Restaurant API")
-                        .version("1.0"));
-    }
 
+                .info(new Info()
+                        .title("CounterX Self Ordering Restaurant API")
+                        .version("1.0")
+                        .description("CounterX Restaurant Management System"))
+
+                .addSecurityItem(
+                        new SecurityRequirement()
+                                .addList(securitySchemeName))
+
+                .schemaRequirement(
+                        securitySchemeName,
+
+                        new SecurityScheme()
+
+                                .name(securitySchemeName)
+
+                                .type(SecurityScheme.Type.HTTP)
+
+                                .scheme("bearer")
+
+                                .bearerFormat("JWT")
+                );
+    }
 }

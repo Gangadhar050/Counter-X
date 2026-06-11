@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CounterX Cart</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    margin:0;
+}
+
+header{
+    background:#28a745;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#28a745;
+    color:white;
+}
+
+button{
+    padding:10px 20px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#084298;
+}
+
+.total{
+    text-align:right;
+    margin-top:20px;
+    font-size:24px;
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>My Cart</h1>
+
+</header>
+
+<div class="container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Item</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+
+</tr>
+
+</thead>
+
+<tbody id="cartBody">
+
+</tbody>
+
+</table>
+
+<div
+class="total"
+id="grandTotal">
+
+</div>
+
+<br>
+
+<button onclick="placeOrder()">
+
+Proceed To Order
+
+</button>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let output="";
+
+let grandTotal=0;
+
+cart.forEach(item=>{
+
+let total =
+item.price * item.quantity;
+
+grandTotal += total;
+
+output += `
+
+<tr>
+
+<td>${item.itemName}</td>
+
+<td>₹${item.price}</td>
+
+<td>${item.quantity}</td>
+
+<td>₹${total}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+"cartBody"
+).innerHTML = output;
+
+document.getElementById(
+"grandTotal"
+).innerHTML =
+"Grand Total : ₹"+grandTotal;
+
+localStorage.setItem(
+"totalAmount",
+grandTotal
+);
+
+function placeOrder(){
+
+window.location.href =
+"order.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
+

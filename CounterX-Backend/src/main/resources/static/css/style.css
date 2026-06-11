@@ -1,0 +1,262 @@
+
+/* CounterX Restaurant CSS */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+
+header{
+
+    background:#28a745;
+
+    color:white;
+
+    text-align:center;
+
+    padding:15px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+/* Container */
+
+.container{
+
+    width:90%;
+
+    margin:auto;
+
+    margin-top:20px;
+
+}
+
+/* Menu Card */
+
+.menu-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    box-shadow:0px 0px 8px gray;
+
+}
+
+.card img{
+
+    width:100%;
+
+    height:180px;
+
+    border-radius:10px;
+
+}
+
+.card h3{
+
+    margin-top:10px;
+
+}
+
+.card p{
+
+    color:#666;
+
+    margin-top:8px;
+
+}
+
+.price{
+
+    color:green;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-top:10px;
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    margin-top:20px;
+
+}
+
+table th,
+table td{
+
+    border:1px solid #ddd;
+
+    padding:10px;
+
+    text-align:center;
+
+}
+
+table th{
+
+    background:#28a745;
+
+    color:white;
+
+}
+
+/* Amount */
+
+.amount{
+
+    font-size:30px;
+
+    color:green;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    margin:20px;
+
+}
+
+/* Total */
+
+.total{
+
+    font-size:24px;
+
+    color:green;
+
+    font-weight:bold;
+
+    text-align:right;
+
+    margin-top:20px;
+
+}
+
+/* Button */
+
+button{
+
+    background:#0d6efd;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#084298;
+
+}
+
+/* QR */
+
+#qrDiv{
+
+    display:none;
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+#qrImage{
+
+    width:250px;
+
+    height:250px;
+
+}
+
+/* Success */
+
+.success{
+
+    color:green;
+
+    font-size:22px;
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.container{
+
+width:95%;
+
+}
+
+.menu-grid{
+
+grid-template-columns:1fr;
+
+}
+
+table{
+
+font-size:14px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+

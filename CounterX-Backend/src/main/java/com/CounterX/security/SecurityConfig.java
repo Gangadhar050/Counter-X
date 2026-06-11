@@ -1,4 +1,3 @@
-
 package com.CounterX.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,42 +26,65 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public APIs
+                        // Public Pages
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/cart.html",
+                                "/order.html",
+                                "/bill.html",
+                                "/payment.html",
+
+                                "/css/**",
+                                "/js/**",
+                                "/images/**"
+                        ).permitAll()
+
+                        // Admin Authentication
                         .requestMatchers(
                                 "/admin/login",
-                                "/admin/register",
+                                "/admin/register"
+                        ).permitAll()
+
+                        // Swagger
+                        .requestMatchers(
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Customer Menu APIs (View Only)
-                        .requestMatchers(HttpMethod.GET, "/menu/**")
-                        .permitAll()
+                        // Customer Menu APIs
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/menu/**"
+                        ).permitAll()
 
-                        // Customer Order APIs
+                        // Customer APIs
                         .requestMatchers("/orders/**")
                         .permitAll()
 
-                        // Customer Order Item APIs
                         .requestMatchers("/order-items/**")
                         .permitAll()
 
-                        // Customer Cart APIs
+                        .requestMatchers("/bills/**")
+                        .permitAll()
+
+                        .requestMatchers("/payments/**")
+                        .permitAll()
+
                         .requestMatchers("/cart/**")
                         .permitAll()
 
-                        // Customer Payment APIs
-                        .requestMatchers("/payment/**")
-                        .permitAll()
-
-                        // All remaining APIs require JWT
+                        // Remaining APIs require JWT
                         .anyRequest()
                         .authenticated()
+
                 )
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS))
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
 
                 .addFilterBefore(
                         jwtFilter,
