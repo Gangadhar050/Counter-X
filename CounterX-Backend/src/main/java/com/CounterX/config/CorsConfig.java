@@ -15,6 +15,7 @@ public class CorsConfig {
 
         CorsConfiguration configuration =
                 new CorsConfiguration();
+        
 
         configuration.addAllowedOrigin("*");
 
