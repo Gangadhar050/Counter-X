@@ -27,11 +27,13 @@ public class MenuServiceImpl implements MenuService {
         menu.setDescription(dto.getDescription());
         menu.setPrice(dto.getPrice());
         menu.setCategory(dto.getCategory());
+
         menu.setAvailable(
                 dto.getAvailable() != null
                         ? dto.getAvailable()
                         : true
         );
+
         menu.setImagePath(dto.getImagePath());
 
         return repository.save(menu);
@@ -116,11 +118,13 @@ public class MenuServiceImpl implements MenuService {
         return repository.save(menu);
     }
 
-    // Customer Menu (Only Available Items)
+    // Customer Menu
+    // Return ALL items so frontend can show
+    // Available / Not Available UI
     @Override
     public List<Menu> getAvailableMenus() {
 
-        return repository.findByAvailableTrue();
+        return repository.findAll();
     }
 
     // Customer Menu By Category
@@ -128,7 +132,7 @@ public class MenuServiceImpl implements MenuService {
     public List<Menu> getAvailableMenusByCategory(
             Category category) {
 
-        return repository.findByCategoryAndAvailableTrue(category);
+        return repository.findByCategory(category);
     }
 
 }

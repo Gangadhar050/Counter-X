@@ -3,6 +3,7 @@ package com.CounterX.service;
 
 import com.CounterX.dto.BillDTO;
 import com.CounterX.entity.Bill;
+import com.CounterX.entity.PaymentStatus;
 import com.CounterX.exception.ResourceNotFoundException;
 import com.CounterX.repository.BillRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,8 +13,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-public class BillServiceImpl
-        implements BillService {
+public class BillServiceImpl implements BillService {
 
     @Autowired
     private BillRepository billRepository;
@@ -21,20 +21,27 @@ public class BillServiceImpl
     @Override
     public Bill generateBill(BillDTO dto) {
 
+        // Prevent Duplicate Bill
+        billRepository.findByOrderId(dto.getOrderId())
+                .ifPresent(b -> {
+                    throw new RuntimeException(
+                            "Bill Already Generated");
+                });
+
         Bill bill = new Bill();
 
         bill.setOrderId(dto.getOrderId());
 
-        // Daily Order Number (Token)
         bill.setDailyOrderNumber(
                 dto.getDailyOrderNumber());
 
-        // DINE_IN / TAKE_AWAY
         bill.setOrderType(
                 dto.getOrderType());
 
         bill.setTotalAmount(
                 dto.getTotalAmount());
+
+        bill.setPaymentStatus(PaymentStatus.SUCCESS);
 
         bill.setBillDateTime(
                 LocalDateTime.now());
@@ -57,8 +64,7 @@ public class BillServiceImpl
         return billRepository.findByOrderId(orderId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
-                                "Bill Not Found For Order Id : "
-                                        + orderId));
+                                "Bill Not Found"));
     }
 
     @Override
@@ -73,6 +79,16 @@ public class BillServiceImpl
 
         return billRepository.findByDailyOrderNumber(
                 dailyOrderNumber);
+    }
+
+    @Override
+    public List<Bill> getBillsBetweenDates(
+            LocalDateTime startDate,
+            LocalDateTime endDate) {
+
+        return billRepository.findByBillDateTimeBetween(
+                startDate,
+                endDate);
     }
 }
 

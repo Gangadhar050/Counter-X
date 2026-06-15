@@ -1,3 +1,4 @@
+
 package com.CounterX.entity;
 
 import jakarta.persistence.*;
@@ -12,11 +13,11 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long paymentId;
 
-    // Related Bill
+    // Related Order
     @Column(nullable = false)
-    private Long billId;
+    private Long orderId;
 
-    // Amount Paid (Fetched from Bill)
+    // Amount Paid
     @Column(nullable = false)
     private Double amount;
 
@@ -24,7 +25,7 @@ public class Payment {
     @Column(nullable = false)
     private String paymentMethod;
 
-    // UPI Transaction ID
+    // Transaction ID
     @Column(unique = true, nullable = false)
     private String transactionId;
 
@@ -50,12 +51,12 @@ public class Payment {
         this.paymentId = paymentId;
     }
 
-    public Long getBillId() {
-        return billId;
+    public Long getOrderId() {
+        return orderId;
     }
 
-    public void setBillId(Long billId) {
-        this.billId = billId;
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
     }
 
     public Double getAmount() {

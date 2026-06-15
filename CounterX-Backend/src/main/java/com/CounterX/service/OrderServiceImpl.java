@@ -1,4 +1,3 @@
-
 package com.CounterX.service;
 
 import com.CounterX.dto.OrderDto;
@@ -24,40 +23,28 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order placeOrder(OrderDto orderDTO) {
 
-        LocalDate today = LocalDate.now();
-
-        // Get Today's Last Order
-        Order lastOrder =
-                orderRepository
-                        .findTopByOrderDateOrderByDailyOrderNumberDesc(today);
-
-        int nextDailyOrderNumber = 1;
-
-        if (lastOrder != null) {
-            nextDailyOrderNumber =
-                    lastOrder.getDailyOrderNumber() + 1;
-        }
-
         Order order = new Order();
 
-        // Daily Order Number (Token)
-        order.setDailyOrderNumber(nextDailyOrderNumber);
+        // Order Date
+        order.setOrderDate(LocalDate.now());
 
-        // Date & Time
-        order.setOrderDate(today);
+        // Order Time
         order.setOrderDateTime(LocalDateTime.now());
 
         // Total Amount
         order.setTotalAmount(orderDTO.getTotalAmount());
 
+        // Order Type
+        order.setOrderType(orderDTO.getOrderType());
+
         // Payment Status
         order.setPaymentStatus(PaymentStatus.PENDING);
 
         // Order Status
-        order.setOrderStatus(OrderStatus.PENDING);
+        order.setOrderStatus(OrderStatus.PENDING_PAYMENT);
 
-        // Order Type
-        order.setOrderType(orderDTO.getOrderType());
+        // Token will be generated after payment
+        order.setDailyOrderNumber(0);
 
         return orderRepository.save(order);
     }
@@ -67,8 +54,7 @@ public class OrderServiceImpl implements OrderService {
 
         return orderRepository.findById(orderId)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Order Not Found"));
+                        new ResourceNotFoundException("Order Not Found"));
     }
 
     @Override
@@ -80,52 +66,31 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public List<Order> getTodayOrders() {
 
-        return orderRepository.findByOrderDate(
-                LocalDate.now());
+        return orderRepository.findByOrderDate(LocalDate.now());
     }
 
     @Override
-    public Order updateOrderStatus(
-            Long orderId,
-            String orderStatus) {
+    public Order updateOrderStatus(Long orderId, String orderStatus) {
 
-        Order order =
-                orderRepository.findById(orderId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Order Not Found"));
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Order Not Found"));
 
         order.setOrderStatus(
-                OrderStatus.valueOf(orderStatus));
+                OrderStatus.valueOf(orderStatus.toUpperCase()));
 
         return orderRepository.save(order);
     }
 
     @Override
-    public Order updateOrderType(
-            Long orderId,
-            OrderType orderType) {
+    public Order updateOrderType(Long orderId, OrderType orderType) {
 
-        Order order =
-                orderRepository.findById(orderId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Order Not Found"));
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Order Not Found"));
 
         order.setOrderType(orderType);
 
         return orderRepository.save(order);
-    }
-
-    @Override
-    public void deleteOrder(Long orderId) {
-
-        Order order =
-                orderRepository.findById(orderId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Order Not Found"));
-
-        orderRepository.delete(order);
     }
 }

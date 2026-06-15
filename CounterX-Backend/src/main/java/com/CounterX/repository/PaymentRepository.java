@@ -11,8 +11,8 @@ import java.util.Optional;
 public interface PaymentRepository
         extends JpaRepository<Payment, Long> {
 
-    // Get Payments By Bill ID
-    List<Payment> findByBillId(Long billId);
+    // Get Payments By Order ID
+    List<Payment> findByOrderId(Long orderId);
 
     // Get Payments By Payment Status
     List<Payment> findByPaymentStatus(
@@ -22,7 +22,8 @@ public interface PaymentRepository
     Optional<Payment> findByTransactionId(
             String transactionId);
 
-    // Check Payment Already Exists For Bill
-    Optional<Payment> findFirstByBillId(Long billId);
-
+    // Check Payment Already Exists For Order
+    Optional<Payment> findFirstByOrderId(
+            Long orderId);
 }
+

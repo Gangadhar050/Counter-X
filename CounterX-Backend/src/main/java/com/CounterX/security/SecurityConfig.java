@@ -22,83 +22,54 @@ public class SecurityConfig {
             throws Exception {
 
         http
-                .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.disable())
 
-                .authorizeHttpRequests(auth -> auth
+            .sessionManagement(session ->
+                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
 
-                        // Public Pages
-                        .requestMatchers(
-                                "/",
-                                "/index.html",
-                                "/cart.html",
-                                "/order.html",
-                                "/bill.html",
-                                "/payment.html",
+            .authorizeHttpRequests(auth -> auth
 
-                                "/css/**",
-                                "/js/**",
-                                "/images/**"
-                        ).permitAll()
+                    // Swagger
+                    .requestMatchers(
+                            "/swagger-ui/**",
+                            "/v3/api-docs/**"
+                    ).permitAll()
 
-                        // Admin Authentication
-                        .requestMatchers(
-                                "/admin/login",
-                                "/admin/register"
-                        ).permitAll()
+                    // Authentication
+                    .requestMatchers(
+                            "/api/auth/login",
+                            "/api/auth/register"
+                    ).permitAll()
 
-                        // Swagger
-                        .requestMatchers(
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**"
-                        ).permitAll()
+                    // Menu APIs
+                    .requestMatchers(HttpMethod.GET, "/api/menu/**").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/menu/**").authenticated()
+                    .requestMatchers(HttpMethod.PUT, "/api/menu/**").authenticated()
+                    .requestMatchers(HttpMethod.DELETE, "/api/menu/**").authenticated()
 
-                        // Customer Menu APIs
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/menu/**"
-                        ).permitAll()
+                    // Cart APIs
+                    .requestMatchers("/cart/**").permitAll()
+                    .requestMatchers("/cart-items/**").permitAll()
 
-                        // Customer APIs
-                        .requestMatchers("/orders/**")
-                        .permitAll()
+                    // All Remaining APIs
+                    .anyRequest().authenticated()
 
-                        .requestMatchers("/order-items/**")
-                        .permitAll()
+            )
 
-                        .requestMatchers("/bills/**")
-                        .permitAll()
-
-                        .requestMatchers("/payments/**")
-                        .permitAll()
-
-                        .requestMatchers("/cart/**")
-                        .permitAll()
-
-                        // Remaining APIs require JWT
-                        .anyRequest()
-                        .authenticated()
-
-                )
-
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
-                )
-
-                .addFilterBefore(
-                        jwtFilter,
-                        UsernamePasswordAuthenticationFilter.class
-                );
+            .addFilterBefore(
+                    jwtFilter,
+                    UsernamePasswordAuthenticationFilter.class
+            );
 
         return http.build();
     }
 
     @Bean
     public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config)
+            AuthenticationConfiguration configuration)
             throws Exception {
 
-        return config.getAuthenticationManager();
+        return configuration.getAuthenticationManager();
     }
 }

@@ -1,5 +1,6 @@
-
-/* CounterX Restaurant CSS */
+/* ===========================
+   Counter-X Common CSS
+=========================== */
 
 *{
     margin:0;
@@ -17,16 +18,37 @@ body{
 header{
 
     background:#28a745;
-
     color:white;
+    text-align:center;
+    padding:18px;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0px 2px 5px gray;
 
+}
+
+/* Navigation */
+
+nav{
+
+    background:#222;
+    padding:12px;
     text-align:center;
 
-    padding:15px;
+}
 
-    font-size:28px;
+nav a{
 
-    font-weight:bold;
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-size:18px;
+
+}
+
+nav a:hover{
+
+    color:yellow;
 
 }
 
@@ -35,73 +57,72 @@ header{
 .container{
 
     width:90%;
-
     margin:auto;
-
-    margin-top:20px;
+    margin-top:30px;
 
 }
 
-/* Menu Card */
+/* Cards */
 
-.menu-grid{
+.cards{
 
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(250px,1fr));
-
+    display:flex;
     gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
 
 }
 
 .card{
 
     background:white;
-
-    padding:15px;
-
-    border-radius:10px;
-
+    width:250px;
+    padding:20px;
     text-align:center;
+    border-radius:10px;
+    box-shadow:0px 0px 10px gray;
+    transition:0.3s;
 
-    box-shadow:0px 0px 8px gray;
+}
+
+.card:hover{
+
+    transform:scale(1.03);
 
 }
 
 .card img{
 
     width:100%;
-
     height:180px;
-
     border-radius:10px;
 
 }
 
-.card h3{
+.card h2{
 
+    color:#28a745;
     margin-top:10px;
 
 }
 
-.card p{
+/* Button */
 
-    color:#666;
+button{
 
-    margin-top:8px;
+    padding:10px 20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
 
 }
 
-.price{
+button:hover{
 
-    color:green;
-
-    font-size:22px;
-
-    font-weight:bold;
-
-    margin-top:10px;
+    background:orange;
 
 }
 
@@ -110,47 +131,86 @@ header{
 table{
 
     width:100%;
-
     border-collapse:collapse;
-
     background:white;
-
-    margin-top:20px;
-
-}
-
-table th,
-table td{
-
-    border:1px solid #ddd;
-
-    padding:10px;
-
-    text-align:center;
 
 }
 
 table th{
 
     background:#28a745;
-
     color:white;
+    padding:12px;
 
 }
 
-/* Amount */
+table td{
 
-.amount{
-
-    font-size:30px;
-
-    color:green;
-
-    font-weight:bold;
-
+    padding:12px;
+    border:1px solid #ddd;
     text-align:center;
 
-    margin:20px;
+}
+
+/* Input */
+
+input{
+
+    padding:10px;
+    width:250px;
+    margin:10px;
+    border:1px solid gray;
+    border-radius:5px;
+
+}
+
+/* Form */
+
+.form{
+
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px gray;
+    margin-bottom:20px;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    position:fixed;
+    top:70px;
+    left:0;
+    width:220px;
+    height:100%;
+    background:#222;
+
+}
+
+.sidebar a{
+
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    border-bottom:1px solid gray;
+
+}
+
+.sidebar a:hover{
+
+    background:#28a745;
+
+}
+
+/* Dashboard Main */
+
+.main{
+
+    margin-left:240px;
+    padding:30px;
 
 }
 
@@ -158,75 +218,21 @@ table th{
 
 .total{
 
-    font-size:24px;
-
-    color:green;
-
+    font-size:25px;
     font-weight:bold;
-
-    text-align:right;
-
     margin-top:20px;
 
 }
 
-/* Button */
+/* Footer */
 
-button{
+footer{
 
-    background:#0d6efd;
-
+    margin-top:50px;
+    background:#222;
     color:white;
-
-    border:none;
-
-    padding:12px 20px;
-
-    border-radius:5px;
-
-    cursor:pointer;
-
-    font-size:18px;
-
-}
-
-button:hover{
-
-    background:#084298;
-
-}
-
-/* QR */
-
-#qrDiv{
-
-    display:none;
-
     text-align:center;
-
-    margin-top:20px;
-
-}
-
-#qrImage{
-
-    width:250px;
-
-    height:250px;
-
-}
-
-/* Success */
-
-.success{
-
-    color:green;
-
-    font-size:22px;
-
-    text-align:center;
-
-    margin-top:20px;
+    padding:15px;
 
 }
 
@@ -234,29 +240,38 @@ button:hover{
 
 @media(max-width:768px){
 
-.container{
+.cards{
 
-width:95%;
-
-}
-
-.menu-grid{
-
-grid-template-columns:1fr;
+flex-direction:column;
+align-items:center;
 
 }
 
-table{
+.sidebar{
 
-font-size:14px;
+position:relative;
+width:100%;
+height:auto;
 
 }
 
-button{
+.main{
+
+margin-left:0;
+
+}
+
+input{
 
 width:100%;
 
 }
 
+table{
+
+display:block;
+overflow-x:auto;
+
 }
 
+}

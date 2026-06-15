@@ -6,9 +6,9 @@ import jakarta.validation.constraints.NotNull;
 
 public class PaymentDTO {
 
-    // Bill ID
-    @NotNull(message = "Bill Id is required")
-    private Long billId;
+    // Related Order ID
+    @NotNull(message = "Order ID is required")
+    private Long orderId;
 
     // Payment Method
     // GPAY / PHONEPE / PAYTM / UPI
@@ -18,12 +18,17 @@ public class PaymentDTO {
     public PaymentDTO() {
     }
 
-    public Long getBillId() {
-        return billId;
+    public PaymentDTO(Long orderId, String paymentMethod) {
+        this.orderId = orderId;
+        this.paymentMethod = paymentMethod;
     }
 
-    public void setBillId(Long billId) {
-        this.billId = billId;
+    public Long getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
     }
 
     public String getPaymentMethod() {

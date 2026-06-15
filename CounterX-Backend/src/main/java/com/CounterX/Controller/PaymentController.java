@@ -1,3 +1,4 @@
+
 package com.CounterX.Controller;
 
 import com.CounterX.dto.PaymentDTO;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/payments")
+@RequestMapping("/api/payments")
 @CrossOrigin("*")
 public class PaymentController {
 
@@ -41,12 +42,12 @@ public class PaymentController {
         return paymentService.getAllPayments();
     }
 
-    // Get Payments By Bill ID
-    @GetMapping("/bill/{billId}")
-    public List<Payment> getPaymentsByBill(
-            @PathVariable Long billId) {
+    // Get Payments By Order ID
+    @GetMapping("/order/{orderId}")
+    public List<Payment> getPaymentsByOrder(
+            @PathVariable Long orderId) {
 
-        return paymentService.getPaymentsByBill(billId);
+        return paymentService.getPaymentsByOrder(orderId);
     }
 
     // Get Payment By Transaction ID
@@ -54,17 +55,18 @@ public class PaymentController {
     public Payment getPaymentByTransactionId(
             @PathVariable String transactionId) {
 
-        return paymentService.getPaymentByTransactionId(transactionId);
+        return paymentService.getPaymentByTransactionId(
+                transactionId);
     }
 
-    // Generate QR Code Image
+    // Generate QR Code
     @GetMapping(
-            value = "/qr/{billId}",
+            value = "/qr/{orderId}",
             produces = MediaType.IMAGE_PNG_VALUE
     )
     public byte[] generateQr(
-            @PathVariable Long billId) {
+            @PathVariable Long orderId) {
 
-        return paymentService.generateQr(billId);
+        return paymentService.generateQr(orderId);
     }
 }

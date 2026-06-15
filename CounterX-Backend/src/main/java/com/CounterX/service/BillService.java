@@ -4,11 +4,12 @@ package com.CounterX.service;
 import com.CounterX.dto.BillDTO;
 import com.CounterX.entity.Bill;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface BillService {
 
-    // Generate Bill
+    // Generate Bill After Payment
     Bill generateBill(BillDTO dto);
 
     // Get Bill By Bill ID
@@ -22,7 +23,11 @@ public interface BillService {
 
     // Get Bill By Daily Order Number (Token)
     List<Bill> getBillsByDailyOrderNumber(
-            Integer dailyOrderNumber
-    );
+            Integer dailyOrderNumber);
 
+    // Get Bills Between Dates
+    List<Bill> getBillsBetweenDates(
+            LocalDateTime startDate,
+            LocalDateTime endDate);
 }
+

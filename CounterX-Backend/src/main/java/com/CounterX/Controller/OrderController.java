@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/orders")
+@RequestMapping("api/orders")
 @CrossOrigin("*")
 public class OrderController {
 
@@ -21,9 +21,9 @@ public class OrderController {
     // Place New Order
     @PostMapping
     public Order placeOrder(
-            @RequestBody OrderDto dto) {
+            @RequestBody OrderDto orderDTO) {
 
-        return orderService.placeOrder(dto);
+        return orderService.placeOrder(orderDTO);
     }
 
     // Get All Orders
@@ -60,7 +60,7 @@ public class OrderController {
         );
     }
 
-    // Update Order Type (DINE_IN / TAKE_AWAY)
+    // Update Order Type
     @PutMapping("/{orderId}/type/{orderType}")
     public Order updateOrderType(
             @PathVariable Long orderId,
@@ -72,13 +72,5 @@ public class OrderController {
         );
     }
 
-    // Delete Order
-    @DeleteMapping("/{orderId}")
-    public String deleteOrder(
-            @PathVariable Long orderId) {
-
-        orderService.deleteOrder(orderId);
-
-        return "Order Deleted Successfully";
-    }
 }
+

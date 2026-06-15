@@ -13,12 +13,12 @@ public class Admin {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Admin Name
+    // Username
     @NotBlank(message = "Username is required")
-    @Column(nullable = false)
+    @Column(unique = true, nullable = false)
     private String username;
 
-    // Admin Email
+    // Email
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid Email Format")
     @Column(unique = true, nullable = false)
@@ -36,9 +36,9 @@ public class Admin {
     public Admin() {
     }
 
-    // ==========================
+    // ===========================
     // Getters and Setters
-    // ==========================
+    // ===========================
 
     public Long getId() {
         return id;

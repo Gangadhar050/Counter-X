@@ -1,4 +1,3 @@
-
 package com.CounterX.security;
 
 import jakarta.servlet.FilterChain;
@@ -32,57 +31,59 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        String authHeader =
-                request.getHeader("Authorization");
+        String path = request.getServletPath();
 
-        String token = null;
-        String email = null;
+        // Skip only Login, Register and Swagger
+        if (path.equals("/api/auth/login")
+                || path.equals("/api/auth/register")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/v3/api-docs")) {
 
-        // Check Bearer Token
-        if (authHeader != null
-                && authHeader.startsWith("Bearer ")) {
-
-            token = authHeader.substring(7);
-
-            try {
-                email = jwtUtil.extractEmail(token);
-            } catch (Exception e) {
-                System.out.println("Invalid JWT Token");
-            }
+            filterChain.doFilter(request, response);
+            return;
         }
 
-        // Authenticate User
-        if (email != null
-                && SecurityContextHolder
-                .getContext()
-                .getAuthentication() == null) {
+        String authHeader = request.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        String token = authHeader.substring(7);
+
+        String username;
+
+        try {
+            username = jwtUtil.extractUsername(token);
+        } catch (Exception e) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        if (username != null &&
+                SecurityContextHolder.getContext().getAuthentication() == null) {
 
             UserDetails userDetails =
-                    userDetailsService
-                            .loadUserByUsername(email);
+                    userDetailsService.loadUserByUsername(username);
 
-            if (jwtUtil.validateToken(
-                    token,
-                    userDetails.getUsername())) {
+            if (jwtUtil.validateToken(token, userDetails.getUsername())) {
 
-                UsernamePasswordAuthenticationToken authToken =
+                UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 userDetails,
                                 null,
                                 userDetails.getAuthorities());
 
-                authToken.setDetails(
+                authentication.setDetails(
                         new WebAuthenticationDetailsSource()
                                 .buildDetails(request));
 
-                SecurityContextHolder
-                        .getContext()
-                        .setAuthentication(authToken);
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
             }
         }
 
-        filterChain.doFilter(
-                request,
-                response);
+        filterChain.doFilter(request, response);
     }
 }

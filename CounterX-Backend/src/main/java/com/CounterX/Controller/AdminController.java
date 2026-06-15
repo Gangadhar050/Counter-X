@@ -1,7 +1,4 @@
-
 package com.CounterX.Controller;
-
-
 
 import com.CounterX.dto.AdminDTO;
 import com.CounterX.dto.LoginDTO;
@@ -14,8 +11,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin")
-@CrossOrigin("*")
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "*")
 public class AdminController {
 
     @Autowired
@@ -23,32 +20,25 @@ public class AdminController {
 
     // Register Admin
     @PostMapping("/register")
-    public Admin register(
-            @Valid @RequestBody AdminDTO dto) {
-
+    public Admin register(@Valid @RequestBody AdminDTO dto) {
         return service.registerAdmin(dto);
     }
 
-    // Login Admin (Returns JWT Token)
+    // Login Admin
     @PostMapping("/login")
-    public String login(
-            @Valid @RequestBody LoginDTO dto) {
-
+    public String login(@Valid @RequestBody LoginDTO dto) {
         return service.login(dto);
     }
 
     // Get Admin By ID
     @GetMapping("/{id}")
-    public Admin getAdmin(
-            @PathVariable Long id) {
-
+    public Admin getAdmin(@PathVariable Long id) {
         return service.getAdmin(id);
     }
 
     // Get All Admins
     @GetMapping
     public List<Admin> getAllAdmins() {
-
         return service.getAllAdmins();
     }
 
@@ -63,8 +53,7 @@ public class AdminController {
 
     // Delete Admin
     @DeleteMapping("/{id}")
-    public String deleteAdmin(
-            @PathVariable Long id) {
+    public String deleteAdmin(@PathVariable Long id) {
 
         service.deleteAdmin(id);
 

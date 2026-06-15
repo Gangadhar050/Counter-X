@@ -2,6 +2,7 @@
 package com.CounterX.dto;
 
 import com.CounterX.entity.OrderType;
+import com.CounterX.entity.PaymentStatus;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -10,7 +11,7 @@ public class BillDTO {
     @NotNull(message = "Order Id is required")
     private Long orderId;
 
-    // Daily Order Number (Token Number)
+    // Daily Order Number (Token)
     @NotNull(message = "Daily Order Number is required")
     private Integer dailyOrderNumber;
 
@@ -18,11 +19,16 @@ public class BillDTO {
     @NotNull(message = "Order Type is required")
     private OrderType orderType;
 
+    // Total Amount
     @NotNull(message = "Total Amount is required")
     @Positive(message = "Total Amount must be greater than 0")
     private Double totalAmount;
 
+    // Payment Status
+    private PaymentStatus paymentStatus;
+
     public BillDTO() {
+        this.paymentStatus = PaymentStatus.SUCCESS;
     }
 
     public Long getOrderId() {
@@ -56,4 +62,13 @@ public class BillDTO {
     public void setTotalAmount(Double totalAmount) {
         this.totalAmount = totalAmount;
     }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
 }
+

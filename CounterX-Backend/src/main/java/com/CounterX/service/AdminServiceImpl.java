@@ -1,4 +1,3 @@
-
 package com.CounterX.service;
 
 import com.CounterX.dto.AdminDTO;
@@ -25,18 +24,15 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public Admin registerAdmin(AdminDTO dto) {
 
-        // Allow Only 2 Admins
         if (repository.count() >= 2) {
             throw new RuntimeException("Only 2 Admins are allowed");
         }
 
-        // Duplicate Email Check
         if (repository.existsByEmail(dto.getEmail())) {
             throw new RuntimeException("Email already registered");
         }
 
         Admin admin = new Admin();
-
         admin.setUsername(dto.getUsername());
         admin.setEmail(dto.getEmail());
         admin.setPassword(dto.getPassword());
@@ -44,19 +40,19 @@ public class AdminServiceImpl implements AdminService {
         return repository.save(admin);
     }
 
-    // Login Admin (Generate JWT Token)
+    // Login Admin
     @Override
     public String login(LoginDTO dto) {
 
-        Admin admin = repository.findByEmail(dto.getEmail())
+        Admin admin = repository.findByUsername(dto.getUsername())
                 .orElseThrow(() ->
-                        new RuntimeException("Invalid Email"));
+                        new RuntimeException("Invalid Username"));
 
         if (!admin.getPassword().equals(dto.getPassword())) {
             throw new RuntimeException("Invalid Password");
         }
 
-        return jwtUtil.generateToken(admin.getEmail());
+        return jwtUtil.generateToken(admin.getUsername());
     }
 
     // Get Admin By ID

@@ -10,17 +10,13 @@ public class QRCodeGenerator {
     }
 
     /**
-     * Generate UPI Payment URL
-     *
-     * @param upiId UPI ID (example: hotel@upi)
-     * @param merchantName CounterX Hotel
-     * @param amount Payment Amount
-     * @return UPI Payment URL
+     * Generate Unique UPI QR Code
      */
     public static String generateUPIQRCode(
             String upiId,
             String merchantName,
-            Double amount) {
+            Double amount,
+            String transactionId) {
 
         return "upi://pay?pa="
                 + encode(upiId)
@@ -28,7 +24,9 @@ public class QRCodeGenerator {
                 + encode(merchantName)
                 + "&am="
                 + amount
-                + "&cu=INR";
+                + "&cu=INR"
+                + "&tr="
+                + encode(transactionId);
     }
 
     private static String encode(String value) {
@@ -38,6 +36,5 @@ public class QRCodeGenerator {
                 StandardCharsets.UTF_8
         );
     }
-
 }
 

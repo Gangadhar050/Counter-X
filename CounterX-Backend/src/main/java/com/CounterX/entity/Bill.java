@@ -14,7 +14,7 @@ public class Bill {
     private Long billId;
 
     // Related Order
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private Long orderId;
 
     // Daily Order Number (Token)
@@ -23,17 +23,25 @@ public class Bill {
 
     // DINE_IN / TAKE_AWAY
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private OrderType orderType;
 
     // Total Bill Amount
     @Column(nullable = false)
     private Double totalAmount;
 
+    // Payment Status
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentStatus paymentStatus;
+
     // Bill Generated Time
+    @Column(nullable = false)
     private LocalDateTime billDateTime;
 
     public Bill() {
         this.billDateTime = LocalDateTime.now();
+        this.paymentStatus = PaymentStatus.SUCCESS;
     }
 
     public Long getBillId() {
@@ -76,6 +84,14 @@ public class Bill {
         this.totalAmount = totalAmount;
     }
 
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
     public LocalDateTime getBillDateTime() {
         return billDateTime;
     }
@@ -84,3 +100,4 @@ public class Bill {
         this.billDateTime = billDateTime;
     }
 }
+

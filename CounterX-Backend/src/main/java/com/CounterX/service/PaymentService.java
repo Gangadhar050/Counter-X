@@ -1,3 +1,4 @@
+
 package com.CounterX.service;
 
 import com.CounterX.dto.PaymentDTO;
@@ -7,17 +8,23 @@ import java.util.List;
 
 public interface PaymentService {
 
+    // Process Payment
     Payment processPayment(PaymentDTO dto);
 
+    // Get Payment By ID
     Payment getPayment(Long paymentId);
 
+    // Get All Payments
     List<Payment> getAllPayments();
 
-    List<Payment> getPaymentsByBill(Long billId);
+    // Get Payments By Order ID
+    List<Payment> getPaymentsByOrder(Long orderId);
 
-    Payment getPaymentByTransactionId(String transactionId);
+    // Get Payment By Transaction ID
+    Payment getPaymentByTransactionId(
+            String transactionId);
 
-    // Generate QR Image
-    byte[] generateQr(Long billId);
-
+    // Generate QR Image For Order
+    byte[] generateQr(Long orderId);
 }
+

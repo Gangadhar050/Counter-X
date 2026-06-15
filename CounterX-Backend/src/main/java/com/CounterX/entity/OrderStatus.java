@@ -1,9 +1,10 @@
-
 package com.CounterX.entity;
 
 public enum OrderStatus {
 
-    PENDING,
+    PENDING_PAYMENT,
+
+    PLACED,
 
     PREPARING,
 
@@ -14,4 +15,3 @@ public enum OrderStatus {
     CANCELLED
 
 }
-
